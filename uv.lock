@@ -1756,11 +1756,11 @@ wheels = [
 
 [[package]]
 name = "nzshm-common"
-version = "0.10.0"
+version = "0.11.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/56/74/b0da7c029b1644537f33b24cff203d8fa078c6da5cb81112f49076d9b466/nzshm_common-0.10.0.tar.gz", hash = "sha256:35c49b5da22366b516eec9f014984172e1a56ee8132cf2ab2a4012404d0c59c5", size = 268206, upload-time = "2026-07-14T02:36:41.403Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4f/c8/564f6c068f1646cd2fc9b31933d31f6d59b62afff350183a9aa2e83d1898/nzshm_common-0.11.0.tar.gz", hash = "sha256:757e28c70cb31dd9f597a93b6d95659c6af01d0d97d65e3bea55c482c271ce82", size = 268196, upload-time = "2026-11-18T01:29:32.202Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c3/fd/e9ce16aa70a4bac6cb2944ebd19d488621ed847f522e47a714d93aaff10d/nzshm_common-0.10.0-py3-none-any.whl", hash = "sha256:9afa26da0b16889f6a76849d1074bf7f0e1b9fde520a1375b64f80d021ed8f59", size = 290183, upload-time = "2026-07-14T02:36:40.292Z" },
+    { url = "https://files.pythonhosted.org/packages/b1/28/0ac859101488acd101a4942537b9ad965fa369ce7a5a1b067b36195de946/nzshm_common-0.11.0-py3-none-any.whl", hash = "sha256:aa8506fa7b08fb2de92d18d8bfd644e2f373bd52761aa6318ee137acef980c27", size = 290184, upload-time = "2026-11-18T01:29:31.013Z" },
 ]
 
 [package.optional-dependencies]
@@ -2730,7 +2730,7 @@ requires-dist = [
     { name = "boto3", specifier = ">=1.26.43" },
     { name = "gitpython", specifier = ">=3.1.46" },
     { name = "nshm-toshi-client", specifier = ">=1.3.0" },
-    { name = "nzshm-common", extras = ["geometry"], specifier = ">=0.9.3" },
+    { name = "nzshm-common", extras = ["geometry"], specifier = ">=0.11.0" },
     { name = "nzshm-hazlab", specifier = ">=0.2.0,<0.3.0" },
     { name = "nzshm-model", specifier = ">=0.15.5" },
     { name = "py4j", specifier = "==0.10.9.1" },

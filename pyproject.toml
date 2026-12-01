@@ -15,7 +15,7 @@ dependencies = [
     "py4j==0.10.9.1",
     "boto3>=1.26.43",
     "python-dateutil>=2.8.2",
-    "nzshm-common[geometry]>=0.9.3",
+    "nzshm-common[geometry]>=0.11.0",
     "pytz>=2025.1",
     "pydantic>=2.12",
     "python-dotenv>=1.1.0",
