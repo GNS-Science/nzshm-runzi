@@ -19,8 +19,7 @@ dependencies = [
     "pytz>=2025.1",
     "pydantic>=2.12",
     "python-dotenv>=1.1.0",
-    # <0.26: typer 0.26+ vendors its own click fork, which crashes `safety scan` (dev dep)
-    "typer>=0.17.4,<0.26.0",
+    "typer>=0.29.2",
     "solvis>=1.2.0,<2.0.0",
     "nzshm-hazlab>=0.2.0,<0.3.0",
     "nzshm-model>=0.15.5",
