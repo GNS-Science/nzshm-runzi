@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.17.0]
 
 ### Added
 - Automation task ID to OpenQuake description for hazard and disaggregation. This makes OpenQuake artifacts more tracable.
