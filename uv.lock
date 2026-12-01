@@ -1770,7 +1770,7 @@ geometry = [
 
 [[package]]
 name = "nzshm-hazlab"
-version = "0.1.5"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cartopy" },
@@ -1782,9 +1782,9 @@ dependencies = [
     { name = "toshi-hazard-post" },
     { name = "toshi-hazard-store" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/99/61/77948668d54547797251a7d5a72591c67add936c4184960f990d504c5a23/nzshm_hazlab-0.1.5.tar.gz", hash = "sha256:b56aad89e12c60dfb793259261fde019748f583a93a0abb72e48639e6a1d350a", size = 1244428, upload-time = "2026-07-16T00:03:40.459Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c6/f4/52176659f5210c0fbb27c12833fea2c7bc6f87c8c906d080d151bfbf467c/nzshm_hazlab-0.2.0.tar.gz", hash = "sha256:fc8d14bab806d008a1667365b2328b7abf2312be97547fe3d78db89c38d90f5a", size = 1403781, upload-time = "2026-12-01T01:09:45.976Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5b/ee/bd0f881c557f0f16da7b9e913f27641e76bd7f83facbda17e6fd2e7194fa/nzshm_hazlab-0.1.5-py3-none-any.whl", hash = "sha256:8188c35128ea93cd0c09bf716cbfdeab2699b3059dd3f1cea7ead1152a46fe96", size = 39345, upload-time = "2026-07-16T00:03:39.038Z" },
+    { url = "https://files.pythonhosted.org/packages/42/2e/5f3045576937f1ee4edffe0fa01ce9732ed33b2aa6fddb58febb9988d728/nzshm_hazlab-0.2.0-py3-none-any.whl", hash = "sha256:eb361c2ac4cd6fbea71208dad2cc86c9f95dd799ab638b773e5a1c67e42231e5", size = 39951, upload-time = "2026-12-01T01:09:44.69Z" },
 ]
 
 [[package]]
@@ -2731,7 +2731,7 @@ requires-dist = [
     { name = "gitpython", specifier = ">=3.1.46" },
     { name = "nshm-toshi-client", specifier = ">=1.3.0" },
     { name = "nzshm-common", extras = ["geometry"], specifier = ">=0.9.3" },
-    { name = "nzshm-hazlab", specifier = ">=0.1.3,<0.2.0" },
+    { name = "nzshm-hazlab", specifier = ">=0.2.0,<0.3.0" },
     { name = "nzshm-model", specifier = ">=0.15.5" },
     { name = "py4j", specifier = "==0.10.9.1" },
     { name = "pydantic", specifier = ">=2.12" },
@@ -2987,7 +2987,7 @@ wheels = [
 
 [[package]]
 name = "toshi-hazard-post"
-version = "0.7.3"
+version = "0.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -3003,9 +3003,9 @@ dependencies = [
     { name = "toshi-hazard-store" },
     { name = "tzdata" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b0/ab/3e9b6946e072251a299b1d1fa96f2ddb17fe62f80dc401242b9bd75d3dfc/toshi_hazard_post-0.7.3.tar.gz", hash = "sha256:9aa282bbfa0088ecdb56a1ca5cd54c85dcc6bcf7d737e0ab14574b6d705399ce", size = 1095803, upload-time = "2026-07-15T21:47:17.344Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/07/d9/dccbf51da350d9a4e2d2654732931671f89bf085d2b69d9518630fbff1ae/toshi_hazard_post-0.9.0.tar.gz", hash = "sha256:d367783a0afeb90af0aca33eb161b4cf4243a20b9fde8406db2916c9b13ff2a8", size = 1113542, upload-time = "2026-11-30T22:28:28.918Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ba/d9/f3611739e534d627d4e33b24e6680ac07718c29c729680c3d8d76c1306a7/toshi_hazard_post-0.7.3-py3-none-any.whl", hash = "sha256:54e11e6d255cc33e820d8647423c46e81cabdf2e51ead1652de7290fde6fd79d", size = 21896, upload-time = "2026-07-15T21:47:16.231Z" },
+    { url = "https://files.pythonhosted.org/packages/1c/b5/2446466b0bd9381d3dd86f70dc7a377c2d2747cc2000e79b79523e4d36e7/toshi_hazard_post-0.9.0-py3-none-any.whl", hash = "sha256:b4bcadb72ab5f8c5e2ffbac6b8839889c1c9e0e0422c75427f2b7720997abb97", size = 29236, upload-time = "2026-11-30T22:28:27.743Z" },
 ]
 
 [[package]]
