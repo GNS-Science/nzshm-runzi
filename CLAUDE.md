@@ -26,7 +26,7 @@ moving on. Fix any type errors or missing imports immediately.
 
 `nzshm-runzi` is a Python CLI application for running, scheduling, and managing NZSHM (New Zealand Seismic Hazard Model) computational jobs across local machines, AWS ECS/Batch, and HPC clusters. It coordinates job creation, argument sweeping, script generation, and result storage via the toshi API.
 
-- **Python**: 3.11 only (`>=3.11,<3.12`)
+- **Python**: 3.12+ (`>=3.12,<4`), main version 3.12
 - **Package manager**: uv
 - **CLI framework**: Typer
 - **Data validation**: Pydantic v2+
@@ -53,7 +53,7 @@ ruff check --select I --fix runzi tests && ruff format runzi tests
 ruff check runzi tests && mypy runzi tests
 
 # Full tox suite
-tox -e py311,format,lint
+tox -e py312,format,lint
 ```
 
 ## Architecture

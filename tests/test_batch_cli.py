@@ -1,5 +1,6 @@
 """Tests for the `runzi batch` CLI commands: `status` (issue #326) and `log` (issue #337)."""
 
+import contextlib
 import re
 from pathlib import Path
 from unittest.mock import patch
@@ -120,8 +121,8 @@ def test_status_handles_describe_access_denied():
     assert 'batch:DescribeJobs' in strip_ansi(result.output)
 
 
-def test_log_writes_file_and_confirmation():
-    with runner.isolated_filesystem():
+def test_log_writes_file_and_confirmation(tmp_path):
+    with contextlib.chdir(tmp_path):
         with patch.object(batch_cli, 'job_log_events', return_value=iter(['line1', 'line2'])):
             result = runner.invoke(runzi_cli.app, ['batch', 'log', 'aaaa-1111'])
         assert result.exit_code == 0
@@ -131,8 +132,8 @@ def test_log_writes_file_and_confirmation():
         assert '2' in out  # line count
 
 
-def test_log_reports_job_not_found():
-    with runner.isolated_filesystem():
+def test_log_reports_job_not_found(tmp_path):
+    with contextlib.chdir(tmp_path):
         with patch.object(batch_cli, 'job_log_events', side_effect=JobNotFound('nope')):
             result = runner.invoke(runzi_cli.app, ['batch', 'log', 'nope'])
         assert result.exit_code == 1
@@ -140,8 +141,8 @@ def test_log_reports_job_not_found():
         assert not Path('nope.log').exists()
 
 
-def test_log_reports_no_log_stream_yet():
-    with runner.isolated_filesystem():
+def test_log_reports_no_log_stream_yet(tmp_path):
+    with contextlib.chdir(tmp_path):
         with patch.object(batch_cli, 'job_log_events', side_effect=LogStreamNotAvailable('j1')):
             result = runner.invoke(runzi_cli.app, ['batch', 'log', 'j1'])
         assert result.exit_code == 0
@@ -149,9 +150,9 @@ def test_log_reports_no_log_stream_yet():
         assert not Path('j1.log').exists()
 
 
-def test_log_handles_access_denied():
+def test_log_handles_access_denied(tmp_path):
     err = ClientError({'Error': {'Code': 'AccessDeniedException', 'Message': 'x'}}, 'GetLogEvents')
-    with runner.isolated_filesystem():
+    with contextlib.chdir(tmp_path):
         with patch.object(batch_cli, 'job_log_events', side_effect=err):
             result = runner.invoke(runzi_cli.app, ['batch', 'log', 'j1'])
         assert result.exit_code == 1

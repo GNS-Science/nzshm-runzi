@@ -37,7 +37,7 @@ cross-stack exports):
 
 - **`nzshm-runzi`, `terraform/access/`** (this repo) — the 3 managed policies + 3 IAM roles
   above. This is runzi's own permission surface. See
-  [`terraform/access/README.md`](../../terraform/access/README.md) for the operator runbook.
+  [`terraform/access/README.md`](https://github.com/GNS-Science/nzshm-runzi/blob/main/terraform/access/README.md) for the operator runbook.
 - **`nshm-toshi-api`, `serverless.yml`** — the Cognito Identity Pool, its role attachment (the
   group→role mapping), the User Pool, clients, and all Cognito groups (including the three
   `runzi-*` groups themselves). These are shared identity/credential machinery, not runzi's
@@ -52,7 +52,7 @@ cross-stack exports):
   since the groups live there.
 - **Change what a tier can do:** edit the corresponding policy in `terraform/access/main.tf`
   (this repo), then `terraform plan`/`apply` with deployer-level credentials — see
-  [`terraform/access/README.md`](../../terraform/access/README.md).
+  [`terraform/access/README.md`](https://github.com/GNS-Science/nzshm-runzi/blob/main/terraform/access/README.md).
 - **Change which tier a group maps to, or add a new tier:** still done in `nshm-toshi-api`'s
   `ToshiIdentityPoolRoleAttachment`, since the attachment lives there.
 
@@ -65,4 +65,4 @@ lived together in `nshm-toshi-api`'s `serverless.yml`, originally designed under
 policies/roles moved to this repo; the rest is tracked for a future move into `nzshm-security`.
 
 The per-stage hand-off (with AWS-CLI validation at each step) is documented in
-[`terraform/access/MIGRATION_RUNBOOK.md`](../../terraform/access/MIGRATION_RUNBOOK.md).
+[`terraform/access/MIGRATION_RUNBOOK.md`](https://github.com/GNS-Science/nzshm-runzi/blob/main/terraform/access/MIGRATION_RUNBOOK.md).

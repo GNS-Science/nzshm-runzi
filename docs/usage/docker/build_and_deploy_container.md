@@ -32,7 +32,7 @@ The script prints the image digest when completed. The digest uniquely identifie
 runzi utils promote
 
 # or promote a specific tested build by its version tag
-runzi utils promote --source runzi-abc1234_py3.11_opensha-bf70d35_oq-3.23.4
+runzi utils promote --source runzi-abc1234_py3.12_opensha-bf70d35_oq-3.23.4
 ```
 
 Promotion is a manifest re-tag inside ECR — no rebuild or re-push of layers.
@@ -50,7 +50,7 @@ The following arguments are required and must be provided either via command lin
 
 | Argument | Description | Default |
 |----------|-------------|---------|
-| `--python-version` | Python version | `3.11` |
+| `--python-version` | Python version | `3.12` |
 | `--oq-version` | OpenQuake version | `3.23.4` |
 | `--install-converter` | Install UCERF converter | `false` |
 | `--region` | AWS region | `us-east-1` |
@@ -87,7 +87,7 @@ FATJAR_TAG=bf70d35
 OQ_VERSION=3.23.4
 
 # Optional
-PYTHON_VERSION=3.11
+PYTHON_VERSION=3.12
 RUNZI_GITREF=main
 AWS_REGION=us-east-1
 AWS_ACCOUNT_ID=461564345538
@@ -129,7 +129,7 @@ runzi utils docker-build \
     --fatjar-tag bf70d35 \
     --runzi-gitref main \
     --oq-version 3.24.0 \
-    --python-version 3.11
+    --python-version 3.12
 ```
 
 ### Deploy Converter
@@ -155,7 +155,7 @@ runzi utils docker-build \
 
 After a successful build, the script outputs:
 
-- Image URI (e.g., `461564345538.dkr.ecr.us-east-1.amazonaws.com/nzshm22/runzi:runzi-abc1234_py3.11_opensha-bf70d35_oq-3.23.4`), also tagged `:experimental`
+- Image URI (e.g., `461564345538.dkr.ecr.us-east-1.amazonaws.com/nzshm22/runzi:runzi-abc1234_py3.12_opensha-bf70d35_oq-3.23.4`), also tagged `:experimental`
 - Docker digest (e.g., `sha256:5128732f7135120e3d80240587130c122382d5af88226fa87304eec3ea410ef7`)
 
 The image is now live for experimental submissions. Run `runzi utils promote` to publish it to prod.

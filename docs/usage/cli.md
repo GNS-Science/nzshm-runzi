@@ -372,7 +372,7 @@ $ runzi utils docker-build [OPTIONS]
 
 * `--fatjar-tag TEXT`: OpenSHA fatjar tag
 * `--runzi-gitref TEXT`: Git branch, tag, or commit to build  [default: main]
-* `--python-version TEXT`: Python version  [default: 3.11]
+* `--python-version TEXT`: Python version  [default: 3.12]
 * `--oq-version TEXT`: OpenQuake version  [default: 3.23.4]
 * `--install-converter / --no-install-converter`: Set to install UCERF converter  [default: no-install-converter]
 * `--region TEXT`: AWS region  [default: us-east-1]

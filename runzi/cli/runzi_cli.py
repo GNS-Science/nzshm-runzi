@@ -1,8 +1,7 @@
 """The main runzi CLI script"""
 
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 
-import click
 import typer
 from typer.core import TyperGroup
 
@@ -19,6 +18,9 @@ from runzi.cli import (
     utils_cli,
 )
 
+if TYPE_CHECKING:
+    from typer._click import Context
+
 # ── Arg capture helpers ───────────────────────────────────────────────────────
 # _strip_docker_flags and the flag sets live in docker_wrapper so the standalone
 # launcher (docker_wrapper.py run directly) shares one source of truth with the CLI.
@@ -33,7 +35,7 @@ class _ArgsCapturingGroup(TyperGroup):
     Click's own processing, is the only reliable interception point.
     """
 
-    def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:
+    def parse_args(self, ctx: 'Context', args: list[str]) -> list[str]:
         ctx.meta['_raw_args'] = list(args)
         return super().parse_args(ctx, args)
 
