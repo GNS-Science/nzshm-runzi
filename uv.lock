@@ -1789,7 +1789,7 @@ wheels = [
 
 [[package]]
 name = "nzshm-model"
-version = "0.15.5"
+version = "0.16.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dacite" },
@@ -1797,9 +1797,9 @@ dependencies = [
     { name = "nshm-toshi-client" },
     { name = "nzshm-common" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/59/7c/08e6940bca196247e288c48537e0b0da76f63a8eee8d5ac00069556d7007/nzshm_model-0.15.5.tar.gz", hash = "sha256:a39bb72915abac4d9f8b20ecb76a00ae6597a956d48fee509327016739561a64", size = 88211, upload-time = "2026-08-13T02:40:31.998Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2e/24/45b25c790f6053f7239935228e2a41511f605bf29c61b5e082804ac98a3b/nzshm_model-0.16.0.tar.gz", hash = "sha256:2f6dab3eecb15c9790663ba30d810998438f1e1ae91864f84b6cb2a309129536", size = 88251, upload-time = "2026-11-19T19:47:04.546Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d9/94/9c62e5542f326b8a500130b4cb077acccd2662696094f460252505214a57/nzshm_model-0.15.5-py3-none-any.whl", hash = "sha256:ed3eba3ae3417512e590084c3260a5e017a4ceee8f46b309a45db263f077b016", size = 100677, upload-time = "2026-08-13T02:40:30.879Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/9a/c651689837e80f847fcc0a0b1f72241f827fe39bcedd012aefaf0db3a4fa/nzshm_model-0.16.0-py3-none-any.whl", hash = "sha256:6ebf4e8991a9b56c16dd94aed52ac73b8d5d17dd7d8681a30bfa1f211ded2024", size = 100677, upload-time = "2026-11-19T19:47:03.421Z" },
 ]
 
 [[package]]
@@ -2732,7 +2732,7 @@ requires-dist = [
     { name = "nshm-toshi-client", specifier = ">=1.3.0" },
     { name = "nzshm-common", extras = ["geometry"], specifier = ">=0.11.0" },
     { name = "nzshm-hazlab", specifier = ">=0.2.0,<0.3.0" },
-    { name = "nzshm-model", specifier = ">=0.15.5" },
+    { name = "nzshm-model", specifier = ">=0.16.0" },
     { name = "py4j", specifier = "==0.10.9.1" },
     { name = "pydantic", specifier = ">=2.12" },
     { name = "python-dateutil", specifier = ">=2.8.2" },
