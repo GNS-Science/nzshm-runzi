@@ -193,7 +193,7 @@ def retag_image(
 def build_and_deploy_container(
     fatjar_tag: str = typer.Option(..., envvar="FATJAR_TAG", prompt=True, help="OpenSHA fatjar tag"),
     runzi_gitref: str = typer.Option("main", envvar="RUNZI_GITREF", help="Git branch, tag, or commit to build"),
-    python_version: str = typer.Option("3.11", envvar="PYTHON_VERSION", help="Python version"),
+    python_version: str = typer.Option("3.12", envvar="PYTHON_VERSION", help="Python version"),
     oq_version: str = typer.Option(..., envvar="OQ_VERSION", prompt=True, help="OpenQuake version"),
     install_converter: bool = typer.Option(default=False, help="Set to install UCERF converter"),
     region: str = typer.Option("us-east-1", envvar="AWS_REGION", help="AWS region"),

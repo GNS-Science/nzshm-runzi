@@ -9,7 +9,7 @@ authors = [
 ]
 description = "scripting and cli for the NSHM"
 license = "GPL-3.0-only"
-requires-python = ">=3.11,<4.0"
+requires-python = ">=3.12,<4"
 dependencies = [
     "gitpython>=3.1.46",
     "py4j==0.10.9.1",
@@ -45,7 +45,6 @@ dev = [
     "types-python-dateutil",
     "pytest-mock",
     "vulture",
-    "safety",
     "pip-audit",
     "chardet<8",
 ]
@@ -86,7 +85,7 @@ packages = ["runzi"]
 
 [tool.ruff]
 line-length = 120
-target-version = "py311"
+target-version = "py312"
 extend-exclude = ["runzi/CONFIG"]
 
 [tool.ruff.lint]

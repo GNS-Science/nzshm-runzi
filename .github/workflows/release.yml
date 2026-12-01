@@ -17,12 +17,12 @@ jobs:
   release-and-distribute:
     uses:  GNS-Science/nshm-github-actions/.github/workflows/python-release-uv.yml@main
     with:
-      python-version:  '3.11'
+      python-version:  '3.12'
     secrets: inherit
 
   deploy-docs:
     uses:  GNS-Science/nshm-github-actions/.github/workflows/python-deploy-docs-uv.yml@main
     with:
-      python-version:  '3.11'
+      python-version:  '3.12'
       optional-dependency-groups: doc
     secrets: inherit
