@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- `docker/Dockerfile` now installs runzi with `uv sync --locked` from a checkout of `RUNZI_GITREF`, so the image uses the dependency versions pinned in `uv.lock` instead of re-resolving with `pip install` (#370). The build fails if `uv.lock` is out of step with `pyproject.toml`.
+
 ## [0.17.0]
 
 ### Added
