@@ -53,14 +53,23 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     cd /app/ucerf && /opt/oq-venv/bin/pip install . ; \
     fi
 
-# runzi-venv: runzi only — changes frequently, so comes after oq-venv. Installed straight
-# from git: pip performs the clone/checkout (accepting a branch, tag, or the full commit SHA
-# the build CLI passes) and hatch-vcs derives the version from the tag history pip's clone
-# brings along — no separate working tree to manage or copy.
+# runzi-venv: runzi only — changes frequently, so comes after oq-venv. Installed with
+# `uv sync --locked` from a checkout of RUNZI_GITREF so the image gets exactly the dependency
+# versions pinned in that commit's uv.lock (a plain `pip install` re-resolves and ignores the
+# lock). --locked fails the build if uv.lock is out of step with pyproject.toml. The clone is
+# full (not shallow) so hatch-vcs can derive the version from the tag history; --no-editable
+# installs runzi itself into the venv, so the checkout stays behind in the build stage.
+COPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /usr/local/bin/uv
+RUN git clone https://github.com/GNS-Science/nzshm-runzi.git /src/runzi \
+    && git -C /src/runzi checkout --detach "${RUNZI_GITREF}"
+WORKDIR /src/runzi
+RUN --mount=type=cache,target=/root/.cache/uv \
+    UV_PROJECT_ENVIRONMENT=/opt/runzi-venv \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_LINK_MODE=copy \
+    UV_COMPILE_BYTECODE=1 \
+    uv sync --locked --no-dev --no-editable --python /usr/local/bin/python${PYTHON_VERSION}
 WORKDIR /app
-RUN python -m venv /opt/runzi-venv
-RUN --mount=type=cache,target=/root/.cache/pip \
-    /opt/runzi-venv/bin/pip install "runzi @ git+https://github.com/GNS-Science/nzshm-runzi.git@${RUNZI_GITREF}"
 
 FROM python:${PYTHON_VERSION}-slim-bookworm AS runtime
 ARG FATJAR_TAG
